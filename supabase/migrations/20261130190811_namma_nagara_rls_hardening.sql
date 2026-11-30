@@ -1,0 +1,34 @@
+-- NAMMA NAGARA Supabase hardening. The application accesses PostgreSQL only
+-- through the Express API; no browser client accesses the Supabase Data API.
+REVOKE ALL ON ALL TABLES IN SCHEMA public FROM anon, authenticated;
+REVOKE ALL ON ALL SEQUENCES IN SCHEMA public FROM anon, authenticated;
+REVOKE EXECUTE ON ALL FUNCTIONS IN SCHEMA public FROM anon, authenticated;
+
+ALTER TABLE super_admins ENABLE ROW LEVEL SECURITY;
+ALTER TABLE zonal_offices ENABLE ROW LEVEL SECURITY;
+ALTER TABLE office_users ENABLE ROW LEVEL SECURITY;
+ALTER TABLE citizens ENABLE ROW LEVEL SECURITY;
+ALTER TABLE drivers ENABLE ROW LEVEL SECURITY;
+ALTER TABLE vehicles ENABLE ROW LEVEL SECURITY;
+ALTER TABLE collection_areas ENABLE ROW LEVEL SECURITY;
+ALTER TABLE driver_area_assignments ENABLE ROW LEVEL SECURITY;
+ALTER TABLE driver_shifts ENABLE ROW LEVEL SECURITY;
+ALTER TABLE driver_attendance ENABLE ROW LEVEL SECURITY;
+ALTER TABLE driver_status_history ENABLE ROW LEVEL SECURITY;
+ALTER TABLE location_sessions ENABLE ROW LEVEL SECURITY;
+ALTER TABLE driver_locations ENABLE ROW LEVEL SECURITY;
+ALTER TABLE complaints ENABLE ROW LEVEL SECURITY;
+ALTER TABLE complaint_photos ENABLE ROW LEVEL SECURITY;
+ALTER TABLE collection_tasks ENABLE ROW LEVEL SECURITY;
+ALTER TABLE task_assignments ENABLE ROW LEVEL SECURITY;
+ALTER TABLE task_status_history ENABLE ROW LEVEL SECURITY;
+ALTER TABLE task_sla ENABLE ROW LEVEL SECURITY;
+ALTER TABLE task_evidence ENABLE ROW LEVEL SECURITY;
+ALTER TABLE completion_verifications ENABLE ROW LEVEL SECURITY;
+ALTER TABLE incentive_rules ENABLE ROW LEVEL SECURITY;
+ALTER TABLE driver_incentives ENABLE ROW LEVEL SECURITY;
+ALTER TABLE notifications ENABLE ROW LEVEL SECURITY;
+ALTER TABLE audit_logs ENABLE ROW LEVEL SECURITY;
+
+-- No public-table policies are intentional: authorization is enforced by
+-- Express. Do not add broad anon/authenticated policies.
